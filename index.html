@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Reading Lesson: Bringing Cinnamon to Europe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Crimson Pro (Academic Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDark: '#F2ECE1',
+            cinnamon: '#9A3412',
+            cinnamonLight: '#C2410C',
+            cinnamonSoft: '#FFEDD5',
+            ink: '#1E293B',
+            sage: '#15803D',
+            sageSoft: '#DCFCE7',
+          },
+          fontFamily: {
+            serif: ['"Crimson Pro"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E293B;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-academic {
+      font-family: 'Crimson Pro', Georgia, serif;
+    }
+    /* Custom scrollbar for reading passage */
+    .passage-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .passage-scroll::-webkit-scrollbar-track {
+      background: #F2ECE1;
+      border-radius: 8px;
+    }
+    .passage-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 8px;
+    }
+    .passage-scroll::-webkit-scrollbar-thumb:hover {
+      background: #9A3412;
+    }
+    /* Evidence highlight animation */
+    .evidence-highlight {
+      background-color: #FDE68A;
+      color: #78350F;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+      box-shadow: 0 0 0 2px #F59E0B;
+      transition: all 0.3s ease;
+    }
+    /* Flip card effect */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header & Lesson Progress -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-cinnamon text-white flex items-center justify-center shadow-sm shrink-0">
+            <i class="fa-solid fa-mortar-pestle text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cinnamon bg-cinnamonSoft px-2 py-0.5 rounded-full">IELTS Academic Reading</span>
+              <span class="text-xs text-stone-500 hidden sm:inline"><i class="fa-regular fa-clock mr-1"></i>~50 mins total</span>
+            </div>
+            <h1 class="font-academic text-xl sm:text-2xl font-bold text-ink leading-tight">Bringing Cinnamon to Europe</h1>
+          </div>
+        </div>
+
+        <!-- Stage Timer & Overall Progress -->
+        <div class="flex items-center gap-3 self-end md:self-auto">
+          <!-- Built-in Stage Timer -->
+          <div class="flex items-center gap-2 bg-parchment border border-stone-300 px-3 py-1.5 rounded-xl text-sm">
+            <i class="fa-solid fa-stopwatch text-cinnamon"></i>
+            <span id="timer-display" class="font-mono font-bold text-ink w-12 text-center">05:00</span>
+            <button onclick="toggleTimer()" id="timer-toggle-btn" class="text-xs font-semibold px-2 py-1 rounded-lg bg-cinnamon text-white hover:bg-cinnamonLight transition" title="Start/Pause Timer">
+              Start
+            </button>
+            <button onclick="resetStageTimer()" class="text-stone-500 hover:text-ink p-1" title="Reset Stage Timer">
+              <i class="fa-solid fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Lesson Aims Modal Trigger -->
+          <button onclick="toggleAimsModal()" class="text-xs sm:text-sm font-medium text-stone-700 hover:text-cinnamon bg-stone-100 hover:bg-cinnamonSoft px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+            <i class="fa-solid fa-bullseye text-cinnamon"></i>
+            <span class="hidden sm:inline">Lesson Aims</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (7 Interactive Stages) -->
+      <nav aria-label="Lesson Stages" class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+        <button onclick="switchStage(0)" id="tab-0" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cinnamon text-white shadow-sm">
+          <span class="w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center">1</span>
+          Lead-in <span class="opacity-75 font-normal">(5m)</span>
+        </button>
+        <button onclick="switchStage(1)" id="tab-1" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">2</span>
+          Key Vocabulary <span class="opacity-75 font-normal">(8m)</span>
+        </button>
+        <button onclick="switchStage(2)" id="tab-2" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">3</span>
+          Reading & Gist <span class="opacity-75 font-normal">(4m)</span>
+        </button>
+        <button onclick="switchStage(3)" id="tab-3" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">4</span>
+          IELTS Questions 1–13 <span class="opacity-75 font-normal">(12m)</span>
+        </button>
+        <button onclick="switchStage(4)" id="tab-4" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">5</span>
+          Paraphrase Lab <span class="opacity-75 font-normal">(10m)</span>
+        </button>
+        <button onclick="switchStage(5)" id="tab-5" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">6</span>
+          Speaking Part 3 <span class="opacity-75 font-normal">(7m)</span>
+        </button>
+        <button onclick="switchStage(6)" id="tab-6" class="stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200">
+          <span class="w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center">7</span>
+          Reflection & HW <span class="opacity-75 font-normal">(3m)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div class="bg-ink text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 border border-stone-700 max-w-sm">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400"></i>
+      <p id="toast-message" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Lesson Aims Modal -->
+  <div id="aims-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+        <h3 class="font-academic text-2xl font-bold text-cinnamon flex items-center gap-2">
+          <i class="fa-solid fa-compass"></i> Lesson Aims & Skills
+        </h3>
+        <button onclick="toggleAimsModal()" class="text-stone-400 hover:text-ink p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <p class="text-sm text-stone-600 mb-3">In this IELTS Academic Reading lesson, students will practise:</p>
+      <ul class="space-y-2.5 text-sm text-ink">
+        <li class="flex items-start gap-2.5 bg-parchment p-2.5 rounded-xl">
+          <i class="fa-solid fa-check-circle text-sage mt-0.5"></i>
+          <span><strong>Skimming for the main idea:</strong> Quickly identifying paragraph topics and global themes.</span>
+        </li>
+        <li class="flex items-start gap-2.5 bg-parchment p-2.5 rounded-xl">
+          <i class="fa-solid fa-check-circle text-sage mt-0.5"></i>
+          <span><strong>Scanning for specific information:</strong> Locating historical names, dates, and uses of cinnamon.</span>
+        </li>
+        <li class="flex items-start gap-2.5 bg-parchment p-2.5 rounded-xl">
+          <i class="fa-solid fa-check-circle text-sage mt-0.5"></i>
+          <span><strong>Recognising paraphrases:</strong> Matching exam question wording to synonyms in the passage.</span>
+        </li>
+        <li class="flex items-start gap-2.5 bg-parchment p-2.5 rounded-xl">
+          <i class="fa-solid fa-check-circle text-sage mt-0.5"></i>
+          <span><strong>Supporting answers with evidence:</strong> Distinguishing TRUE, FALSE, and NOT GIVEN statements accurately.</span>
+        </li>
+      </ul>
+      <div class="mt-5 text-right">
+        <button onclick="toggleAimsModal()" class="px-5 py-2 bg-cinnamon text-white font-semibold rounded-xl hover:bg-cinnamonLight transition">
+          Got it, let's begin!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: LEAD-IN (5 minutes)                              -->
+    <!-- ========================================================= -->
+    <section id="stage-0" class="stage-panel space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 1 • 5 Minutes</span>
+            <h2 class="font-academic text-2xl sm:text-3xl font-bold text-ink mt-0.5">Lead-in: Spices & Global Trade</h2>
+          </div>
+          <button onclick="toggleUsefulPhrases()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-cinnamonSoft text-cinnamon font-semibold text-sm hover:bg-amber-200/70 transition flex items-center gap-2">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span id="phrases-btn-text">Reveal Useful Phrases</span>
+          </button>
+        </div>
+
+        <p class="text-stone-600 text-sm sm:text-base mb-5">
+          Discuss the four questions below in pairs or small groups. Click on any card to jot down quick ideas before reading the passage.
+        </p>
+
+        <!-- Useful Phrases Collapsible Box -->
+        <div id="useful-phrases-box" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <h3 class="text-sm font-bold text-amber-900 uppercase tracking-wide mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-comment-dots"></i> Useful Speaking Starters
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+            <div class="bg-white p-3 rounded-xl border border-amber-200/80 text-stone-700 italic">
+              "People often use <span class="text-cinnamon font-semibold">[spice]</span> to add flavour to…"
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-amber-200/80 text-stone-700 italic">
+              "In the past, spices may have been valuable because…"
+            </div>
+            <div class="bg-white p-3 rounded-xl border border-amber-200/80 text-stone-700 italic">
+              "Products are usually transported by <span class="text-cinnamon font-semibold">[ship / air / overland]</span>…"
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Discussion Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-parchment rounded-2xl p-5 border border-stone-200/90 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-cinnamon font-bold text-sm mb-2">
+                <span class="w-6 h-6 rounded-full bg-cinnamon text-white flex items-center justify-center text-xs">1</span>
+                Local Culinary Culture
+              </div>
+              <h3 class="font-semibold text-ink text-base mb-3">What spices do people commonly use in your country?</h3>
+            </div>
+            <textarea rows="2" placeholder="Jot down your notes here (e.g., black pepper, cinnamon, cumin)..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+          </div>
+
+          <div class="bg-parchment rounded-2xl p-5 border border-stone-200/90 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-cinnamon font-bold text-sm mb-2">
+                <span class="w-6 h-6 rounded-full bg-cinnamon text-white flex items-center justify-center text-xs">2</span>
+                Historical Value
+              </div>
+              <h3 class="font-semibold text-ink text-base mb-3">Why might spices have been valuable in the past?</h3>
+            </div>
+            <textarea rows="2" placeholder="Think about preservation, medicine, status, or transport..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+          </div>
+
+          <div class="bg-parchment rounded-2xl p-5 border border-stone-200/90 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-cinnamon font-bold text-sm mb-2">
+                <span class="w-6 h-6 rounded-full bg-cinnamon text-white flex items-center justify-center text-xs">3</span>
+                Supply Chains
+              </div>
+              <h3 class="font-semibold text-ink text-base mb-3">How do spices travel from the countries where they are grown to our shops?</h3>
+            </div>
+            <textarea rows="2" placeholder="From farmers -> exporters -> shipping containers -> supermarkets..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+          </div>
+
+          <div class="bg-parchment rounded-2xl p-5 border border-stone-200/90 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 text-cinnamon font-bold text-sm mb-2">
+                <span class="w-6 h-6 rounded-full bg-cinnamon text-white flex items-center justify-center text-xs">4</span>
+                Modern Imports
+              </div>
+              <h3 class="font-semibold text-ink text-base mb-3">What products from other countries are popular today?</h3>
+            </div>
+            <textarea rows="2" placeholder="Coffee, chocolate, tropical fruit, electronics..." class="w-full rounded-xl border border-stone-300 bg-white p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="switchStage(1)" class="px-6 py-3 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: Key Vocabulary <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: KEY VOCABULARY (8 minutes)                       -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 2 • 8 Minutes</span>
+            <h2 class="font-academic text-2xl sm:text-3xl font-bold text-ink mt-0.5">Key Vocabulary Matching</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="vocab-score-badge" class="hidden px-3 py-1.5 rounded-xl text-sm font-bold bg-sageSoft text-sage"></span>
+            <button onclick="checkVocab()" class="px-4 py-2 rounded-xl bg-cinnamon text-white text-sm font-semibold hover:bg-cinnamonLight transition">
+              Check Matches
+            </button>
+            <button onclick="resetVocab()" class="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-sm font-medium hover:bg-stone-200 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm text-stone-600 mb-5">
+          Match each target word (1–8) from the reading passage with its correct definition (A–H).
+        </p>
+
+        <!-- Two-Column Interactive Matching Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Words with Dropdown Selectors -->
+          <div class="lg:col-span-7 space-y-3" id="vocab-words-list">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Right: Definitions Reference Card -->
+          <div class="lg:col-span-5 bg-parchment rounded-2xl p-5 border border-stone-200">
+            <h3 class="font-bold text-ink text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-book-open text-cinnamon"></i> Definitions (A–H)
+            </h3>
+            <ul class="space-y-2.5 text-sm text-stone-700" id="vocab-definitions-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sentence Builder Activity -->
+        <div class="mt-8 pt-6 border-t border-stone-200">
+          <h3 class="font-academic text-xl font-bold text-ink mb-1">Active Practice: Sentence Builder</h3>
+          <p class="text-sm text-stone-600 mb-4">
+            After checking your answers, choose <strong>three words</strong> and write your own sentences about <em>trade</em> or <em>plants</em>.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-parchment p-4 rounded-xl border border-stone-200 space-y-2">
+              <select class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-cinnamon">
+                <option value="">-- Choose Word 1 --</option>
+                <option>fragrant</option><option>condiment</option><option>demand</option><option>monopoly</option>
+                <option>cultivation</option><option>tribute</option><option>harvesting</option><option>diminishing</option>
+              </select>
+              <textarea rows="2" placeholder="Write a sentence about trade or plants..." class="w-full rounded-lg border border-stone-300 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+            <div class="bg-parchment p-4 rounded-xl border border-stone-200 space-y-2">
+              <select class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-cinnamon">
+                <option value="">-- Choose Word 2 --</option>
+                <option>fragrant</option><option>condiment</option><option>demand</option><option>monopoly</option>
+                <option>cultivation</option><option>tribute</option><option>harvesting</option><option>diminishing</option>
+              </select>
+              <textarea rows="2" placeholder="Write a sentence about trade or plants..." class="w-full rounded-lg border border-stone-300 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+            <div class="bg-parchment p-4 rounded-xl border border-stone-200 space-y-2">
+              <select class="w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-cinnamon">
+                <option value="">-- Choose Word 3 --</option>
+                <option>fragrant</option><option>condiment</option><option>demand</option><option>monopoly</option>
+                <option>cultivation</option><option>tribute</option><option>harvesting</option><option>diminishing</option>
+              </select>
+              <textarea rows="2" placeholder="Write a sentence about trade or plants..." class="w-full rounded-lg border border-stone-300 bg-white p-2 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchStage(0)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+        <button onclick="switchStage(2)" class="px-6 py-2.5 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: First Reading & Gist <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: FIRST READING: GETTING THE GIST (4 minutes)      -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="stage-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Reading Passage (Reusable Container) -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-stone-200 shadow-xs lg:sticky lg:top-28">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Reading Passage</span>
+              <h3 class="font-academic text-2xl font-bold text-ink">Bringing Cinnamon to Europe</h3>
+            </div>
+            <span class="text-xs bg-parchment px-2.5 py-1 rounded-lg border border-stone-200 text-stone-600 font-medium">
+              Skim quickly (4 min)
+            </span>
+          </div>
+          <div class="passage-scroll max-h-[62vh] overflow-y-auto pr-2 space-y-4 font-academic text-lg leading-relaxed text-stone-800" id="passage-container-gist">
+            <!-- Passage injected via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: 3 Gist Tasks -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 3 • 4 Minutes</span>
+                <h2 class="font-academic text-2xl font-bold text-ink">First Reading: Getting the Gist</h2>
+              </div>
+              <button onclick="checkGistTasks()" class="px-4 py-2 rounded-xl bg-cinnamon text-white text-sm font-semibold hover:bg-cinnamonLight transition">
+                Check Gist
+              </button>
+            </div>
+
+            <!-- Task 3A: Main Idea -->
+            <div class="mb-6">
+              <h3 class="font-semibold text-ink text-base mb-2.5">1. Skim the passage quickly. What is the passage mainly about?</h3>
+              <div class="space-y-2" id="gist-mcq">
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 hover:bg-parchment cursor-pointer transition">
+                  <input type="radio" name="gist_main" value="A" class="accent-cinnamon w-4 h-4" />
+                  <span class="text-sm"><strong>A.</strong> How cinnamon is used in modern medicine</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 hover:bg-parchment cursor-pointer transition">
+                  <input type="radio" name="gist_main" value="B" class="accent-cinnamon w-4 h-4" />
+                  <span class="text-sm"><strong>B.</strong> How Europeans gained control of the cinnamon trade</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 hover:bg-parchment cursor-pointer transition">
+                  <input type="radio" name="gist_main" value="C" class="accent-cinnamon w-4 h-4" />
+                  <span class="text-sm"><strong>C.</strong> How cinnamon was discovered in the Americas</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 hover:bg-parchment cursor-pointer transition">
+                  <input type="radio" name="gist_main" value="D" class="accent-cinnamon w-4 h-4" />
+                  <span class="text-sm"><strong>D.</strong> Why people stopped eating meat in the Middle Ages</span>
+                </label>
+              </div>
+              <p id="gist-mcq-feedback" class="hidden mt-2 text-sm font-semibold"></p>
+            </div>
+
+            <!-- Task 3B: Chronological Order -->
+            <div class="mb-6 pt-5 border-t border-stone-200">
+              <h3 class="font-semibold text-ink text-base mb-1">2. Put these historical events in chronological order (1st to 4th):</h3>
+              <p class="text-xs text-stone-500 mb-3">Use the up/down arrows to arrange the events from earliest to latest.</p>
+              <div id="chrono-list" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+              <p id="chrono-feedback" class="hidden mt-2 text-sm font-semibold"></p>
+            </div>
+
+            <!-- Task 3C: Paragraph Matching -->
+            <div class="pt-5 border-t border-stone-200">
+              <h3 class="font-semibold text-ink text-base mb-3">3. Find the paragraphs about each topic:</h3>
+              <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-parchment p-3 rounded-xl border border-stone-200">
+                  <span class="text-sm font-medium text-ink">a) The early uses of cinnamon</span>
+                  <select id="para-match-1" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold">
+                    <option value="">Select paragraph...</option>
+                    <option value="1">Paragraph 1</option>
+                    <option value="2">Paragraph 2</option>
+                    <option value="3">Paragraph 3</option>
+                    <option value="4">Paragraph 4</option>
+                    <option value="5">Paragraph 5</option>
+                    <option value="6">Paragraph 6 (Final)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-parchment p-3 rounded-xl border border-stone-200">
+                  <span class="text-sm font-medium text-ink">b) The cultivation and harvesting of cinnamon on Ceylon</span>
+                  <select id="para-match-2" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold">
+                    <option value="">Select paragraph...</option>
+                    <option value="1">Paragraph 1</option>
+                    <option value="2">Paragraph 2</option>
+                    <option value="3">Paragraph 3</option>
+                    <option value="4">Paragraph 4</option>
+                    <option value="5">Paragraph 5</option>
+                    <option value="6">Paragraph 6 (Final)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-parchment p-3 rounded-xl border border-stone-200">
+                  <span class="text-sm font-medium text-ink">c) The decline of the spice trade</span>
+                  <select id="para-match-3" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold">
+                    <option value="">Select paragraph...</option>
+                    <option value="1">Paragraph 1</option>
+                    <option value="2">Paragraph 2</option>
+                    <option value="3">Paragraph 3</option>
+                    <option value="4">Paragraph 4</option>
+                    <option value="5">Paragraph 5</option>
+                    <option value="6">Paragraph 6 (Final)</option>
+                  </select>
+                </div>
+              </div>
+              <p id="para-match-feedback" class="hidden mt-2 text-sm font-semibold"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchStage(1)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+        <button onclick="switchStage(3)" class="px-6 py-2.5 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: IELTS Questions 1–13 <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: IELTS READING QUESTIONS 1–13 (12 minutes)        -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="stage-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Full Reading Passage with Evidence Highlighter -->
+        <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-stone-200 shadow-xs lg:sticky lg:top-28">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-3 mb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Exam Text</span>
+              <h3 class="font-academic text-2xl font-bold text-ink">Bringing Cinnamon to Europe</h3>
+            </div>
+            <button onclick="clearHighlights()" id="clear-highlight-btn" class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 hover:bg-amber-200 transition">
+              <i class="fa-solid fa-eraser mr-1"></i> Clear Highlight
+            </button>
+          </div>
+          <div class="passage-scroll max-h-[65vh] overflow-y-auto pr-2 space-y-4 font-academic text-lg leading-relaxed text-stone-800" id="passage-container-exam">
+            <!-- Passage injected via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Questions 1-9 & 10-13 -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4 mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 4 • 12 Minutes</span>
+                <h2 class="font-academic text-2xl font-bold text-ink">IELTS Reading: Questions 1–13</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="exam-total-score" class="hidden px-3 py-1.5 rounded-xl text-sm font-bold bg-sageSoft text-sage"></span>
+                <button onclick="checkIELTSAnswers()" class="px-4 py-2 rounded-xl bg-cinnamon text-white text-sm font-semibold hover:bg-cinnamonLight transition shadow-xs">
+                  Check All Answers
+                </button>
+                <button onclick="resetIELTSAnswers()" class="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-sm font-medium hover:bg-stone-200 transition">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <!-- QUESTIONS 1–9: Note Completion -->
+            <div class="mb-8">
+              <div class="bg-parchment border-l-4 border-cinnamon p-3.5 rounded-r-xl mb-4">
+                <h3 class="font-bold text-ink text-sm uppercase tracking-wide">Questions 1–9: Complete the notes below</h3>
+                <p class="text-xs text-stone-600 mt-0.5">Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Click the <i class="fa-solid fa-magnifying-glass text-cinnamon"></i> icon after checking to highlight evidence in the text.</p>
+              </div>
+
+              <div class="space-y-4 text-sm text-stone-800 bg-stone-50/70 p-4 rounded-2xl border border-stone-200">
+                <div>
+                  <h4 class="font-bold text-cinnamon uppercase text-xs tracking-wider mb-2">Early History & Ancient Uses</h4>
+                  <ul class="space-y-2.5 list-disc pl-5">
+                    <li>
+                      Ancient Egyptians used cinnamon for 
+                      <input type="text" id="q1" autocomplete="off" placeholder="1" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(1)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>
+                      and embalming.
+                    </li>
+                    <li>
+                      In ancient Greece and Rome, it was offered as a token of 
+                      <input type="text" id="q2" autocomplete="off" placeholder="2" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(2)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>
+                      and burned at 
+                      <input type="text" id="q3" autocomplete="off" placeholder="3" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(3)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-3 border-t border-stone-200">
+                  <h4 class="font-bold text-cinnamon uppercase text-xs tracking-wider mb-2">Medieval Europe</h4>
+                  <ul class="space-y-2.5 list-disc pl-5">
+                    <li>
+                      Used as a condiment to mask the taste of preserved 
+                      <input type="text" id="q4" autocomplete="off" placeholder="4" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(4)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                    <li>
+                      Serving cinnamon at banquets was a symbol of a host's 
+                      <input type="text" id="q5" autocomplete="off" placeholder="5" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(5)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                    <li>
+                      Doctors believed it could cure ailments such as coughs and 
+                      <input type="text" id="q6" autocomplete="off" placeholder="6" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(6)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="pt-3 border-t border-stone-200">
+                  <h4 class="font-bold text-cinnamon uppercase text-xs tracking-wider mb-2">The Arab Trade Monopoly</h4>
+                  <ul class="space-y-2.5 list-disc pl-5">
+                    <li>
+                      Arab traders brought cinnamon from Ceylon and 
+                      <input type="text" id="q7" autocomplete="off" placeholder="7" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(7)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                    <li>
+                      The spice was carried across deserts using caravans of 
+                      <input type="text" id="q8" autocomplete="off" placeholder="8" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(8)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                    <li>
+                      Venetian merchants purchased it in the port city of 
+                      <input type="text" id="q9" autocomplete="off" placeholder="9" class="ielts-input w-32 px-2.5 py-1 mx-1 rounded-lg border border-stone-300 bg-white font-semibold text-center focus:outline-none focus:ring-2 focus:ring-cinnamon" />
+                      <button onclick="locateEvidence(9)" class="evidence-btn hidden text-xs text-cinnamon hover:underline ml-1" title="Show in text"><i class="fa-solid fa-magnifying-glass"></i></button>.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUESTIONS 10–13: TRUE / FALSE / NOT GIVEN -->
+            <div>
+              <div class="bg-parchment border-l-4 border-cinnamon p-3.5 rounded-r-xl mb-4">
+                <h3 class="font-bold text-ink text-sm uppercase tracking-wide">Questions 10–13: True / False / Not Given</h3>
+                <p class="text-xs text-stone-600 mt-0.5">Do the following statements agree with the information given in the reading passage?</p>
+              </div>
+
+              <div class="space-y-4" id="tfng-container">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchStage(2)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+        <button onclick="switchStage(4)" class="px-6 py-2.5 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: Paraphrase Lab <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 5: REVIEWING ANSWERS & PARAPHRASE LAB (10 minutes)  -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+        <div class="border-b border-stone-100 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 5 • 10 Minutes</span>
+          <h2 class="font-academic text-2xl sm:text-3xl font-bold text-ink mt-0.5">Reviewing Answers & Paraphrase Lab</h2>
+          <p class="text-sm text-stone-600 mt-1">
+            IELTS Reading tests your ability to recognise the same idea expressed in different words. Click each card below to reveal the passage paraphrase!
+          </p>
+        </div>
+
+        <!-- Interactive Flip Cards for Paraphrase Clues -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <!-- Card 1 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card h-44 cursor-pointer select-none">
+            <div class="flip-card-inner relative w-full h-full">
+              <div class="flip-card-front absolute inset-0 bg-parchment border-2 border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cinnamon transition">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Question Wording</span>
+                <p class="font-academic text-xl font-bold text-ink text-center">"control of the trade"</p>
+                <span class="text-xs text-cinnamon font-semibold text-center"><i class="fa-solid fa-rotate mr-1"></i> Tap to see passage phrase</span>
+              </div>
+              <div class="flip-card-back absolute inset-0 bg-cinnamon text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Passage Paraphrase</span>
+                <p class="font-academic text-xl font-bold text-center">"monopoly" / "gaining control"</p>
+                <span class="text-xs text-amber-100 text-center">Paragraphs 2, 4 & 5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card h-44 cursor-pointer select-none">
+            <div class="flip-card-inner relative w-full h-full">
+              <div class="flip-card-front absolute inset-0 bg-parchment border-2 border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cinnamon transition">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Question Wording</span>
+                <p class="font-academic text-xl font-bold text-ink text-center">"the supply was decreasing"</p>
+                <span class="text-xs text-cinnamon font-semibold text-center"><i class="fa-solid fa-rotate mr-1"></i> Tap to see passage phrase</span>
+              </div>
+              <div class="flip-card-back absolute inset-0 bg-cinnamon text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Passage Paraphrase</span>
+                <p class="font-academic text-xl font-bold text-center">"diminishing number"</p>
+                <span class="text-xs text-amber-100 text-center">Paragraph 6 (Final)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card h-44 cursor-pointer select-none">
+            <div class="flip-card-inner relative w-full h-full">
+              <div class="flip-card-front absolute inset-0 bg-parchment border-2 border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cinnamon transition">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Question Wording</span>
+                <p class="font-academic text-xl font-bold text-ink text-center">"received nothing in return"</p>
+                <span class="text-xs text-cinnamon font-semibold text-center"><i class="fa-solid fa-rotate mr-1"></i> Tap to see passage phrase</span>
+              </div>
+              <div class="flip-card-back absolute inset-0 bg-cinnamon text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Passage Paraphrase</span>
+                <p class="font-academic text-xl font-bold text-center">"in return for payments"</p>
+                <span class="text-xs text-amber-100 text-center">Paragraph 5 (Q11 - FALSE)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div onclick="this.classList.toggle('flipped')" class="flip-card h-44 cursor-pointer select-none">
+            <div class="flip-card-inner relative w-full h-full">
+              <div class="flip-card-front absolute inset-0 bg-parchment border-2 border-stone-200 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cinnamon transition">
+                <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Question Wording</span>
+                <p class="font-academic text-xl font-bold text-ink text-center">"used as a treatment"</p>
+                <span class="text-xs text-cinnamon font-semibold text-center"><i class="fa-solid fa-rotate mr-1"></i> Tap to see passage phrase</span>
+              </div>
+              <div class="flip-card-back absolute inset-0 bg-cinnamon text-white rounded-2xl p-5 flex flex-col justify-between shadow-md">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-200">Passage Paraphrase</span>
+                <p class="font-academic text-xl font-bold text-center">"thought to cure"</p>
+                <span class="text-xs text-amber-100 text-center">Paragraph 1 (Q6)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Checklist for Peer Review -->
+        <div class="bg-parchment rounded-2xl p-5 border border-stone-200">
+          <h3 class="font-academic text-xl font-bold text-ink mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-users text-cinnamon"></i> Partner Review Checklist
+          </h3>
+          <p class="text-sm text-stone-600 mb-4">Compare your answers with a partner. For each question, check off these 5 verification steps:</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" class="mt-1 accent-sage w-4 h-4" />
+              <span>Which <strong>keywords</strong> helped you locate the relevant paragraph?</span>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" class="mt-1 accent-sage w-4 h-4" />
+              <span>Which words in the passage express the <strong>same idea</strong> in a different way?</span>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" class="mt-1 accent-sage w-4 h-4" />
+              <span>What exact <strong>phrase</strong> in the passage supports your answer?</span>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-stone-200 cursor-pointer">
+              <input type="checkbox" class="mt-1 accent-sage w-4 h-4" />
+              <span>If your answer is <strong>FALSE</strong>, what does the passage say instead?</span>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white p-3 rounded-xl border border-stone-200 cursor-pointer md:col-span-2">
+              <input type="checkbox" class="mt-1 accent-sage w-4 h-4" />
+              <span>If your answer is <strong>NOT GIVEN</strong>, what specific information is missing from the text?</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchStage(3)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+        <button onclick="switchStage(5)" class="px-6 py-2.5 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: IELTS Speaking Part 3 <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 6: IELTS SPEAKING PART 3 (7 minutes)                -->
+    <!-- ========================================================= -->
+    <section id="stage-5" class="stage-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 pb-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 6 • 7 Minutes</span>
+            <h2 class="font-academic text-2xl sm:text-3xl font-bold text-ink mt-0.5">IELTS Speaking Part 3: Abstract Discussion</h2>
+          </div>
+          <div class="flex items-center gap-2 bg-cinnamonSoft px-3 py-2 rounded-xl border border-amber-200">
+            <i class="fa-solid fa-microphone-lines text-cinnamon"></i>
+            <span class="text-xs font-bold text-cinnamon">Goal: Speak for 45–60s per question</span>
+          </div>
+        </div>
+
+        <p class="text-sm text-stone-600 mb-6">
+          Discuss one or two questions in depth. Use evidence from the passage and click the target vocabulary badges below as you use them in your answer!
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: 4 Part 3 Questions -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="bg-parchment p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold text-cinnamon uppercase">Question 1 • Trade & Power</span>
+              <p class="font-semibold text-ink text-base mt-1">Why do some countries try to control the production of valuable products?</p>
+            </div>
+            <div class="bg-parchment p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold text-cinnamon uppercase">Question 2 • Economic Impact</span>
+              <p class="font-semibold text-ink text-base mt-1">How can demand for a product affect the people who produce it?</p>
+            </div>
+            <div class="bg-parchment p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold text-cinnamon uppercase">Question 3 • Economic Risk</span>
+              <p class="font-semibold text-ink text-base mt-1">What problems can occur when a country depends heavily on one product?</p>
+            </div>
+            <div class="bg-parchment p-4 rounded-2xl border border-stone-200">
+              <span class="text-xs font-bold text-cinnamon uppercase">Question 4 • Globalisation</span>
+              <p class="font-semibold text-ink text-base mt-1">How has international trade changed the way people buy food and spices?</p>
+            </div>
+          </div>
+
+          <!-- Right: Sentence Starters & Interactive Vocab Tracker -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-3">
+                <i class="fa-solid fa-quote-left mr-1"></i> Useful Sentence Starters
+              </h3>
+              <ul class="space-y-2 text-sm text-stone-800 italic">
+                <li class="bg-white px-3 py-2 rounded-lg border border-amber-200/70">"One reason might be that…"</li>
+                <li class="bg-white px-3 py-2 rounded-lg border border-amber-200/70">"High demand can lead to…"</li>
+                <li class="bg-white px-3 py-2 rounded-lg border border-amber-200/70">"The passage shows that…"</li>
+                <li class="bg-white px-3 py-2 rounded-lg border border-amber-200/70">"In comparison with the past,…"</li>
+                <li class="bg-white px-3 py-2 rounded-lg border border-amber-200/70">"A possible disadvantage is…"</li>
+              </ul>
+            </div>
+
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-stone-700">Lesson Vocabulary Checklist</h3>
+                <span id="speaking-vocab-count" class="text-xs font-bold text-sage">0 / 8 used</span>
+              </div>
+              <p class="text-xs text-stone-500 mb-3">Tap a word when you include it in your spoken response:</p>
+              <div class="flex flex-wrap gap-2" id="speaking-vocab-pills">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between">
+        <button onclick="switchStage(4)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+        <button onclick="switchStage(6)" class="px-6 py-2.5 rounded-xl bg-cinnamon text-white font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-sm">
+          Next: Reflection & Homework <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 7: REFLECTION & HOMEWORK (3 minutes)                -->
+    <!-- ========================================================= -->
+    <section id="stage-6" class="stage-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Self-Reflection Prompts -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-stone-200 shadow-xs space-y-4">
+          <div class="border-b border-stone-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Stage 7 • 3 Minutes</span>
+            <h2 class="font-academic text-2xl font-bold text-ink mt-0.5">Lesson Reflection</h2>
+          </div>
+          <p class="text-sm text-stone-600">Complete the three sentences below to consolidate what you learned today:</p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1">1. Today, skimming helped me…</label>
+              <textarea rows="2" placeholder="e.g., quickly identify which paragraph discussed Ceylon..." class="w-full rounded-xl border border-stone-300 bg-parchment/50 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1">2. One paraphrase I noticed was…</label>
+              <textarea rows="2" placeholder="e.g., 'the supply was decreasing' = 'diminishing number'..." class="w-full rounded-xl border border-stone-300 bg-parchment/50 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ink mb-1">3. The most difficult question type for me was… because…</label>
+              <textarea rows="2" placeholder="e.g., True/False/Not Given because..." class="w-full rounded-xl border border-stone-300 bg-parchment/50 p-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Homework Summary Writer -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-stone-200 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cinnamon">Homework Task</span>
+                <h2 class="font-academic text-2xl font-bold text-ink mt-0.5">Passage Summary Writer</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="hw-sentence-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-700">0 / 4–5 sentences</span>
+                <span id="hw-vocab-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-700">0 / 4 vocab words</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-stone-600 mb-3">
+              Write a summary of the passage in <strong>4–5 sentences</strong>. Use at least <strong>four words</strong> from the lesson vocabulary below (they will automatically light up green as you type them!):
+            </p>
+
+            <!-- Live Vocabulary Detector Chips -->
+            <div class="flex flex-wrap gap-1.5 mb-4" id="hw-vocab-chips">
+              <!-- Populated by JS -->
+            </div>
+
+            <textarea id="hw-textarea" oninput="analyzeHomework()" rows="6" placeholder="Write your 4–5 sentence summary of 'Bringing Cinnamon to Europe' here..." class="w-full rounded-2xl border border-stone-300 bg-parchment p-4 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-cinnamon"></textarea>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+            <span id="hw-word-count" class="text-xs text-stone-500 font-medium">0 words</span>
+            <button onclick="copySummaryToClipboard()" class="px-5 py-2.5 rounded-xl bg-cinnamon text-white text-sm font-semibold hover:bg-cinnamonLight transition flex items-center gap-2 shadow-xs">
+              <i class="fa-regular fa-copy"></i> Copy Summary for Submission
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-start">
+        <button onclick="switchStage(5)" class="px-5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-700 font-semibold hover:bg-stone-50 transition flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Previous
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. DATA: AUTHENTIC IELTS READING PASSAGE & ANSWER KEYS
+    // =========================================================================
+    const passageParagraphs = [
+      {
+        num: 1,
+        text: `Cinnamon is a sweet, <span data-ev="1">fragrant</span> spice produced from the inner bark of trees from the genus <em>Cinnamomum</em>, which is native to the Indian subcontinent. It was known in antiquity, and was so highly prized among ancient nations that it was regarded as a gift fit for monarchs and even for a god. In ancient Egypt, cinnamon was used for <span data-ev="1">anointing</span> and embalming, while in ancient Greece and Rome it was frequently offered as a token of <span data-ev="2">friendship</span> and burned on funeral pyres at <span data-ev="3">funerals</span> to mask unpleasant odours. By the Middle Ages, European elites relied heavily on cinnamon as a <span data-ev="4">condiment</span> to disguise the taste of salted, preserved <span data-ev="4">meat</span> during the winter months. Serving dishes richly spiced with cinnamon at banquets was an unmistakable display of a host's <span data-ev="5">wealth</span> and social standing. Beyond the kitchen, medieval physicians prescribed cinnamon as a medicinal treatment, as it was widely <span data-ev="6">thought to cure</span> ailments ranging from sore throats and coughs to <span data-ev="6">indigestion</span>.`
+      },
+      {
+        num: 2,
+        text: `Before Europeans established direct maritime routes to Asia, the supply of cinnamon to the West was controlled entirely by Arab merchants, who maintained a strict <span data-ev="10">monopoly</span> over the spice trade. To protect their lucrative business and discourage European rivals from searching for the source, Arab traders invented fantastical stories about how the spice was collected—claiming, for example, that giant birds used cinnamon sticks to build their nests on inaccessible cliffs. In reality, <span data-ev="10">Arab merchants transported cinnamon from Ceylon and <span data-ev="7">India</span></span> by sea to the Red Sea, and then overland across scorching deserts via caravans of <span data-ev="8">camels</span>. The spice eventually reached the Mediterranean port city of <span data-ev="9">Alexandria</span>, where Italian merchants from Venice purchased it at exorbitant prices and distributed it across Europe.`
+      },
+      {
+        num: 3,
+        text: `For centuries, the world's finest true cinnamon came almost exclusively from the island of Ceylon (modern-day Sri Lanka). The <span data-ev="11">cultivation</span> and <span data-ev="11">harvesting</span> of cinnamon was a labour-intensive process carried out by members of the local Salagama caste. During the wet monsoon season, when the bark was easiest to peel, workers cut young shoots from the cinnamon trees, stripped off the outer bark, and carefully scraped away the fragrant inner layer. As these thin inner strips dried in the sun, they naturally curled into the familiar rolls known as quills. Local Sinhalese kings initially controlled these groves and demanded cinnamon as an annual <span data-ev="11">tribute</span> from local communities before trading it with foreign vessels.`
+      },
+      {
+        num: 4,
+        text: `The European quest to break the Arab and Venetian stranglehold on the spice trade sparked the Age of Exploration. At the beginning of the sixteenth century, <span data-ev="12">Portuguese</span> navigators rounded the southern tip of Africa and arrived on Ceylon in 1505. Recognising the immense value of the island's cinnamon forests, the Portuguese quickly established a fortified trading post at Colombo and forced the local rulers to supply them with vast quantities of the spice. Through military force and strict trade treaties, Portugal secured a near-total monopoly over European cinnamon imports for more than a century.`
+      },
+      {
+        num: 5,
+        text: `However, Portugal's dominance did not go unchallenged. In the early seventeenth century, <span data-ev="11">Dutch</span> traders allied themselves with the inland Kingdom of Kandy to expel their European rivals. <span data-ev="11">The Dutch displaced the Portuguese from Ceylon by 1658 <span data-ev="11">in return for payments</span> of cinnamon and elephants from the Kandyan king.</span> Once established, the Dutch East India Company reorganized production, moving beyond wild harvesting to establish systematic cinnamon plantations to meet rising European <span data-ev="12">demand</span>. Yet their hold was also temporary: in 1796, during the Napoleonic Wars, <span data-ev="12">the English took control of Ceylon</span> from the Dutch, bringing the island's cinnamon industry under British imperial administration.`
+      },
+      {
+        num: 6,
+        text: `Ironically, by the early nineteenth century, the fierce European struggle for cinnamon monopolies had begun to lose its economic urgency. Cinnamon trees were successfully transplanted and cultivated in other tropical regions, including Java, Sumatra, and parts of South America, breaking Ceylon's exclusive supply. At the same time, cheaper alternatives such as cassia bark became widely available, and European tastes gradually shifted away from heavily spiced dishes toward coffee, tea, and chocolate. Consequently, the <span data-ev="13">diminishing</span> profitability of the spice trade meant that cinnamon was no longer the prized luxury that once launched empires.`
+      }
+    ];
+
+    const vocabData = [
+      { id: 1, word: 'fragrant', answer: 'E' },
+      { id: 2, word: 'condiment', answer: 'G' },
+      { id: 3, word: 'demand', answer: 'D' },
+      { id: 4, word: 'monopoly', answer: 'H' },
+      { id: 5, word: 'cultivation', answer: 'A' },
+      { id: 6, word: 'tribute', answer: 'C' },
+      { id: 7, word: 'harvesting', answer: 'F' },
+      { id: 8, word: 'diminishing', answer: 'B' },
+    ];
+
+    const definitionsData = [
+      { letter: 'A', text: 'The process of growing plants' },
+      { letter: 'B', text: 'Becoming smaller or less' },
+      { letter: 'C', text: 'A payment or gift given to a ruler' },
+      { letter: 'D', text: 'A strong desire or need for a product' },
+      { letter: 'E', text: 'Having a pleasant smell' },
+      { letter: 'F', text: 'The process of collecting crops' },
+      { letter: 'G', text: 'A substance used to add flavour to food' },
+      { letter: 'H', text: 'Complete control of a market by one company or group' },
+    ];
+
+    // Initial scrambled order for chronological task
+    let chronoEvents = [
+      { id: 'english', text: 'The English took control of Ceylon.', correctOrder: 4 },
+      { id: 'arab', text: 'Arab merchants transported cinnamon to the Mediterranean.', correctOrder: 1 },
+      { id: 'portuguese', text: 'The Portuguese arrived on Ceylon.', correctOrder: 2 },
+      { id: 'dutch', text: 'The Dutch displaced the Portuguese.', correctOrder: 3 },
+    ];
+
+    const notesAnswerKey = {
+      q1: 'anointing',
+      q2: 'friendship',
+      q3: 'funerals',
+      q4: 'meat',
+      q5: 'wealth',
+      q6: 'indigestion',
+      q7: 'india',
+      q8: 'camels',
+      q9: 'alexandria',
+    };
+
+    const tfngQuestions = [
+      {
+        id: 'q10',
+        num: 10,
+        statement: 'Arab merchants kept the true origin of cinnamon a secret to maintain control of the trade.',
+        answer: 'TRUE',
+        explanation: 'Paragraph 2 states Arab merchants maintained a strict monopoly and "invented fantastical stories about how the spice was collected" to discourage rivals from searching for the source.'
+      },
+      {
+        id: 'q11',
+        num: 11,
+        statement: 'The Dutch helped the Kandyan king remove the Portuguese and received nothing in return.',
+        answer: 'FALSE',
+        explanation: 'Paragraph 5 states the Dutch displaced the Portuguese "in return for payments of cinnamon and elephants from the Kandyan king."'
+      },
+      {
+        id: 'q12',
+        num: 12,
+        statement: 'Britain gained control of Ceylon’s cinnamon trade at the end of the eighteenth century.',
+        answer: 'TRUE',
+        explanation: 'Paragraph 5 confirms that "in 1796 [end of the 18th century], the English took control of Ceylon from the Dutch."'
+      },
+      {
+        id: 'q13',
+        num: 13,
+        statement: 'Cinnamon became more expensive in the nineteenth century because the supply was decreasing.',
+        answer: 'FALSE',
+        explanation: 'Paragraph 6 states cinnamon trees were planted in other regions (increasing supply) and cheaper alternatives appeared, leading to "diminishing profitability" rather than higher prices.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STAGE NAVIGATION & TIMER MANAGEMENT
+    // =========================================================================
+    const stageDurations = [5 * 60, 8 * 60, 4 * 60, 12 * 60, 10 * 60, 7 * 60, 3 * 60];
+    let currentStage = 0;
+    let timeRemaining = stageDurations[0];
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function switchStage(index) {
+      currentStage = index;
+      // Update panels
+      document.querySelectorAll('.stage-panel').forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== index);
+      });
+      // Update tabs
+      document.querySelectorAll('.stage-tab').forEach((tab, i) => {
+        if (i === index) {
+          tab.className = 'stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-cinnamon text-white shadow-sm';
+          tab.querySelector('span').className = 'w-5 h-5 rounded-full bg-white/20 text-xs flex items-center justify-center';
+        } else {
+          tab.className = 'stage-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-stone-100 text-stone-700 hover:bg-stone-200';
+          tab.querySelector('span').className = 'w-5 h-5 rounded-full bg-stone-300/70 text-xs flex items-center justify-center';
+        }
+      });
+
+      // Reset timer to new stage's recommended duration
+      pauseTimer();
+      timeRemaining = stageDurations[index];
+      updateTimerDisplay();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeRemaining / 60);
+      const secs = timeRemaining % 60;
+      document.getElementById('timer-display').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        pauseTimer();
+      } else {
+        isTimerRunning = true;
+        document.getElementById('timer-toggle-btn').textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          if (timeRemaining > 0) {
+            timeRemaining--;
+            updateTimerDisplay();
+          } else {
+            pauseTimer();
+            showToast('Stage time is up! Feel free to wrap up or move to the next stage.', 'fa-clock');
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseTimer() {
+      isTimerRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('timer-toggle-btn').textContent = 'Start';
+    }
+
+    function resetStageTimer() {
+      pauseTimer();
+      timeRemaining = stageDurations[currentStage];
+      updateTimerDisplay();
+    }
+
+    function toggleAimsModal() {
+      const modal = document.getElementById('aims-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function showToast(msg, icon = 'fa-circle-info') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').className = `fa-solid ${icon} text-amber-400`;
+      banner.classList.remove('hidden');
+      setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3500);
+    }
+
+    // =========================================================================
+    // 3. STAGE 1: LEAD-IN INTERACTIONS
+    // =========================================================================
+    function toggleUsefulPhrases() {
+      const box = document.getElementById('useful-phrases-box');
+      const btnText = document.getElementById('phrases-btn-text');
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btnText.textContent = isHidden ? 'Hide Useful Phrases' : 'Reveal Useful Phrases';
+    }
+
+    // =========================================================================
+    // 4. STAGE 2: KEY VOCABULARY MATCHING
+    // =========================================================================
+    function renderVocabSection() {
+      const wordsContainer = document.getElementById('vocab-words-list');
+      const defsContainer = document.getElementById('vocab-definitions-list');
+
+      wordsContainer.innerHTML = vocabData.map(item => `
+        <div id="vocab-row-${item.id}" class="flex items-center justify-between gap-3 bg-parchment p-3.5 rounded-xl border border-stone-200 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-cinnamon/10 text-cinnamon font-bold text-xs flex items-center justify-center">${item.id}</span>
+            <span class="font-bold text-ink text-base">${item.word}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="vocab-select-${item.id}" class="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-cinnamon">
+              <option value="">Match (A–H)...</option>
+              ${definitionsData.map(d => `<option value="${d.letter}">${d.letter} — ${d.text.slice(0, 28)}...</option>`).join('')}
+            </select>
+            <span id="vocab-icon-${item.id}" class="w-5 text-center"></span>
+          </div>
+        </div>
+      `).join('');
+
+      defsContainer.innerHTML = definitionsData.map(d => `
+        <li class="flex items-start gap-2 bg-white p-2.5 rounded-xl border border-stone-200/80">
+          <span class="font-bold text-cinnamon">${d.letter}.</span>
+          <span>${d.text}</span>
+        </li>
+      `).join('');
+    }
+
+    function checkVocab() {
+      let score = 0;
+      vocabData.forEach(item => {
+        const select = document.getElementById(`vocab-select-${item.id}`);
+        const row = document.getElementById(`vocab-row-${item.id}`);
+        const icon = document.getElementById(`vocab-icon-${item.id}`);
+        const val = select.value;
+
+        row.classList.remove('border-sage', 'bg-sageSoft/40', 'border-red-400', 'bg-red-50');
+        if (val === item.answer) {
+          score++;
+          row.classList.add('border-sage', 'bg-sageSoft/40');
+          icon.innerHTML = '<i class="fa-solid fa-check text-sage"></i>';
+        } else {
+          row.classList.add('border-red-400', 'bg-red-50');
+          icon.innerHTML = `<span class="text-xs font-bold text-red-600">${item.answer}</span>`;
+        }
+      });
+
+      const badge = document.getElementById('vocab-score-badge');
+      badge.textContent = `Score: ${score} / 8`;
+      badge.classList.remove('hidden');
+      showToast(`You matched ${score} out of 8 vocabulary words correctly!`, 'fa-spell-check');
+    }
+
+    function resetVocab() {
+      vocabData.forEach(item => {
+        document.getElementById(`vocab-select-${item.id}`).value = '';
+        const row = document.getElementById(`vocab-row-${item.id}`);
+        row.classList.remove('border-sage', 'bg-sageSoft/40', 'border-red-400', 'bg-red-50');
+        document.getElementById(`vocab-icon-${item.id}`).innerHTML = '';
+      });
+      document.getElementById('vocab-score-badge').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 5. STAGE 3: RENDER PASSAGE & GIST TASKS
+    // =========================================================================
+    function renderPassages() {
+      const html = passageParagraphs.map(p => `
+        <p class="relative pl-6">
+          <span class="absolute left-0 top-1 text-xs font-sans font-bold text-cinnamon/70 select-none">[${p.num}]</span>
+          ${p.text}
+        </p>
+      `).join('');
+
+      document.getElementById('passage-container-gist').innerHTML = html;
+      document.getElementById('passage-container-exam').innerHTML = html;
+    }
+
+    function renderChronoList() {
+      const container = document.getElementById('chrono-list');
+      container.innerHTML = chronoEvents.map((ev, idx) => `
+        <div class="flex items-center justify-between gap-2 bg-parchment p-3 rounded-xl border border-stone-200">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-cinnamon text-white text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-sm font-medium text-ink">${ev.text}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="moveChrono(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-white border border-stone-300 text-stone-600 hover:text-cinnamon disabled:opacity-30" title="Move Up">
+              <i class="fa-solid fa-chevron-up text-xs"></i>
+            </button>
+            <button onclick="moveChrono(${idx}, 1)" ${idx === chronoEvents.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg bg-white border border-stone-300 text-stone-600 hover:text-cinnamon disabled:opacity-30" title="Move Down">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveChrono(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= chronoEvents.length) return;
+      const temp = chronoEvents[index];
+      chronoEvents[index] = chronoEvents[targetIndex];
+      chronoEvents[targetIndex] = temp;
+      renderChronoList();
+    }
+
+    function checkGistTasks() {
+      // 1. Check Main Idea (Answer: B)
+      const selectedMain = document.querySelector('input[name="gist_main"]:checked');
+      const mcqFb = document.getElementById('gist-mcq-feedback');
+      mcqFb.classList.remove('hidden', 'text-sage', 'text-red-600');
+      if (selectedMain && selectedMain.value === 'B') {
+        mcqFb.textContent = '✓ Correct! The passage traces how European powers competed to control the cinnamon trade.';
+        mcqFb.classList.add('text-sage');
+      } else {
+        mcqFb.textContent = '✗ Not quite. Correct answer: B (How Europeans gained control of the cinnamon trade).';
+        mcqFb.classList.add('text-red-600');
+      }
+
+      // 2. Check Chronological Order (1, 2, 3, 4)
+      const isChronoCorrect = chronoEvents.every((ev, idx) => ev.correctOrder === idx + 1);
+      const chronoFb = document.getElementById('chrono-feedback');
+      chronoFb.classList.remove('hidden', 'text-sage', 'text-red-600');
+      if (isChronoCorrect) {
+        chronoFb.textContent = '✓ Spot on! Arab merchants → Portuguese → Dutch → English.';
+        chronoFb.classList.add('text-sage');
+      } else {
+        chronoFb.textContent = '✗ Check the timeline again: Arab merchants (1) → Portuguese (2) → Dutch (3) → English (4).';
+        chronoFb.classList.add('text-red-600');
+      }
+
+      // 3. Check Paragraph Matching (1, 3, 6)
+      const p1 = document.getElementById('para-match-1').value;
+      const p2 = document.getElementById('para-match-2').value;
+      const p3 = document.getElementById('para-match-3').value;
+      const paraFb = document.getElementById('para-match-feedback');
+      paraFb.classList.remove('hidden', 'text-sage', 'text-red-600');
+      if (p1 === '1' && p2 === '3' && p3 === '6') {
+        paraFb.textContent = '✓ All paragraph matches are correct! (Early uses: Para 1; Cultivation: Para 3; Decline: Final Para 6).';
+        paraFb.classList.add('text-sage');
+      } else {
+        paraFb.textContent = '✗ Correct paragraphs: a) Paragraph 1, b) Paragraph 3, c) Paragraph 6 (Final).';
+        paraFb.classList.add('text-red-600');
+      }
+
+      showToast('Gist answers checked! Review the feedback below each question.', 'fa-check-double');
+    }
+
+    // =========================================================================
+    // 6. STAGE 4: IELTS EXAM QUESTIONS 1–13 & EVIDENCE LOCATOR
+    // =========================================================================
+    function renderTFNG() {
+      const container = document.getElementById('tfng-container');
+      container.innerHTML = tfngQuestions.map(q => `
+        <div id="card-${q.id}" class="bg-stone-50/70 p-4 rounded-2xl border border-stone-200 space-y-2.5 transition">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-medium text-ink">
+              <span class="font-bold text-cinnamon mr-1">${q.num}.</span> ${q.statement}
+            </p>
+            <button onclick="locateEvidence(${q.num})" id="ev-btn-${q.id}" class="hidden shrink-0 text-xs font-semibold text-cinnamon hover:underline">
+              <i class="fa-solid fa-magnifying-glass"></i> Text
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${['TRUE', 'FALSE', 'NOT GIVEN'].map(opt => `
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-bold cursor-pointer hover:bg-parchment transition">
+                <input type="radio" name="${q.id}" value="${opt}" class="accent-cinnamon" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="fb-${q.id}" class="hidden text-xs p-2.5 rounded-xl mt-2"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkIELTSAnswers() {
+      let score = 0;
+
+      // Check Q1–Q9
+      Object.keys(notesAnswerKey).forEach(qId => {
+        const input = document.getElementById(qId);
+        const userVal = input.value.trim().toLowerCase();
+        const correctVal = notesAnswerKey[qId];
+
+        input.classList.remove('border-sage', 'bg-sageSoft', 'text-sage', 'border-red-400', 'bg-red-50', 'text-red-700');
+        if (userVal === correctVal) {
+          score++;
+          input.classList.add('border-sage', 'bg-sageSoft', 'text-sage');
+        } else {
+          input.classList.add('border-red-400', 'bg-red-50', 'text-red-700');
+          // Show correct answer cleanly if wrong
+          const formattedAns = correctVal === 'india' || correctVal === 'alexandria'
+            ? correctVal.charAt(0).toUpperCase() + correctVal.slice(1)
+            : correctVal;
+          input.value = userVal ? `${userVal} → ${formattedAns}` : formattedAns;
+        }
+      });
+
+      // Reveal evidence magnifying glass icons
+      document.querySelectorAll('.evidence-btn').forEach(btn => btn.classList.remove('hidden'));
+
+      // Check Q10–Q13
+      tfngQuestions.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        document.getElementById(`ev-btn-${q.id}`).classList.remove('hidden');
+
+        card.classList.remove('border-sage', 'border-red-400');
+        fb.classList.remove('hidden', 'bg-sageSoft', 'text-sage', 'bg-red-50', 'text-red-800');
+
+        if (selected && selected.value === q.answer) {
+          score++;
+          card.classList.add('border-sage');
+          fb.classList.add('bg-sageSoft', 'text-sage');
+          fb.innerHTML = `<strong>✓ Correct (${q.answer}):</strong> ${q.explanation}`;
+        } else {
+          card.classList.add('border-red-400');
+          fb.classList.add('bg-red-50', 'text-red-800');
+          fb.innerHTML = `<strong>✗ Answer: ${q.answer}.</strong> ${q.explanation}`;
+        }
+      });
+
+      const scoreBadge = document.getElementById('exam-total-score');
+      scoreBadge.textContent = `Score: ${score} / 13`;
+      scoreBadge.classList.remove('hidden');
+      showToast(`Exam Practice checked! You scored ${score}/13. Click the magnifying glasses to highlight evidence.`, 'fa-award');
+    }
+
+    function resetIELTSAnswers() {
+      Object.keys(notesAnswerKey).forEach(qId => {
+        const input = document.getElementById(qId);
+        input.value = '';
+        input.classList.remove('border-sage', 'bg-sageSoft', 'text-sage', 'border-red-400', 'bg-red-50', 'text-red-700');
+      });
+      document.querySelectorAll('.evidence-btn').forEach(btn => btn.classList.add('hidden'));
+
+      tfngQuestions.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(r => (r.checked = false));
+        document.getElementById(`card-${q.id}`).classList.remove('border-sage', 'border-red-400');
+        document.getElementById(`fb-${q.id}`).classList.add('hidden');
+        document.getElementById(`ev-btn-${q.id}`).classList.add('hidden');
+      });
+
+      document.getElementById('exam-total-score').classList.add('hidden');
+      clearHighlights();
+    }
+
+    function locateEvidence(qNum) {
+      clearHighlights();
+      const spans = document.querySelectorAll(`#passage-container-exam span[data-ev="${qNum}"]`);
+      if (spans.length > 0) {
+        spans.forEach(s => s.classList.add('evidence-highlight'));
+        spans[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('clear-highlight-btn').classList.remove('hidden');
+      }
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.evidence-highlight').forEach(el => el.classList.remove('evidence-highlight'));
+      document.getElementById('clear-highlight-btn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. STAGE 6: SPEAKING VOCABULARY CHECKLIST
+    // =========================================================================
+    function renderSpeakingVocab() {
+      const container = document.getElementById('speaking-vocab-pills');
+      container.innerHTML = vocabData.map(v => `
+        <button onclick="toggleSpeakingWord(this)" class="speaking-pill px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-300 bg-white text-stone-700 hover:border-cinnamon transition flex items-center gap-1.5">
+          <i class="fa-regular fa-circle text-stone-400"></i>
+          <span>${v.word}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleSpeakingWord(btn) {
+      const isUsed = btn.classList.toggle('used');
+      const icon = btn.querySelector('i');
+      if (isUsed) {
+        btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+        btn.classList.add('bg-sageSoft', 'text-sage', 'border-sage');
+        icon.className = 'fa-solid fa-circle-check text-sage';
+      } else {
+        btn.classList.add('bg-white', 'text-stone-700', 'border-stone-300');
+        btn.classList.remove('bg-sageSoft', 'text-sage', 'border-sage');
+        icon.className = 'fa-regular fa-circle text-stone-400';
+      }
+      const totalUsed = document.querySelectorAll('.speaking-pill.used').length;
+      document.getElementById('speaking-vocab-count').textContent = `${totalUsed} / 8 used`;
+    }
+
+    // =========================================================================
+    // 8. STAGE 7: HOMEWORK LIVE ANALYZER & CLIPBOARD
+    // =========================================================================
+    function renderHomeworkChips() {
+      const container = document.getElementById('hw-vocab-chips');
+      container.innerHTML = vocabData.map(v => `
+        <span id="hw-chip-${v.word}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-600 border border-stone-200 transition">
+          ${v.word}
+        </span>
+      `).join('');
+    }
+
+    function analyzeHomework() {
+      const text = document.getElementById('hw-textarea').value;
+      const lowerText = text.toLowerCase();
+
+      // Word count
+      const words = text.trim() ? text.trim().split(/\s+/) : [];
+      document.getElementById('hw-word-count').textContent = `${words.length} words`;
+
+      // Approximate sentence count (ending with . ! or ?)
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 3);
+      const sentBadge = document.getElementById('hw-sentence-badge');
+      sentBadge.textContent = `${sentences.length} / 4–5 sentences`;
+      if (sentences.length >= 4 && sentences.length <= 5) {
+        sentBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sageSoft text-sage';
+      } else {
+        sentBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-700';
+      }
+
+      // Vocab word detection (including basic inflections like demanded/monopolies/harvested)
+      let matchedCount = 0;
+      vocabData.forEach(v => {
+        const chip = document.getElementById(`hw-chip-${v.word}`);
+        const stem = v.word.slice(0, 6); // catches cultivate/cultivation, harvest/harvesting, diminish/diminishing
+        const regex = new RegExp(`\\b${stem}\\w*\\b`, 'i');
+        if (regex.test(lowerText)) {
+          matchedCount++;
+          chip.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sageSoft text-sage border border-sage transition';
+        } else {
+          chip.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 text-stone-600 border border-stone-200 transition';
+        }
+      });
+
+      const vocabBadge = document.getElementById('hw-vocab-badge');
+      vocabBadge.textContent = `${matchedCount} / 4 vocab words`;
+      if (matchedCount >= 4) {
+        vocabBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-sageSoft text-sage';
+      } else {
+        vocabBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-700';
+      }
+    }
+
+    function copySummaryToClipboard() {
+      const textarea = document.getElementById('hw-textarea');
+      if (!textarea.value.trim()) {
+        showToast('Please write your summary before copying!', 'fa-triangle-exclamation');
+        return;
+      }
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Homework summary copied to clipboard!', 'fa-clipboard-check');
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderVocabSection();
+      renderPassages();
+      renderChronoList();
+      renderTFNG();
+      renderSpeakingVocab();
+      renderHomeworkChips();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
